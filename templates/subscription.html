@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block title %}MiniAI - Subscription Plans{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/subscription.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<section class="subscription-page">
+
+    <!-- HEADER -->
+    <div class="subscription-header">
+        <span class="plan-label">MINIAI MEMBERSHIP</span>
+
+        <h1>Choose Your Perfect Plan</h1>
+
+        <p>
+            Upgrade your experience and unlock more possibilities with MiniAI.
+        </p>
+    </div>
+
+    <!-- PRICING CARDS -->
+    <div class="pricing-container">
+
+        <!-- FREE PLAN -->
+        <div class="pricing-card">
+            <h2>Free</h2>
+
+            <p class="plan-description">
+                Perfect for getting started
+            </p>
+
+            <div class="plan-price">
+                ₹0 <span>/ month</span>
+            </div>
+
+            <ul>
+                <li>✓ Basic AI Chat</li>
+                <li>✓ Limited AI Messages</li>
+                <li>✓ Chat History</li>
+                <li>✓ Basic Support</li>
+                <li>✓ Standard Responses</li>
+            </ul>
+
+            <button class="plan-btn" type="button">
+                Current Plan
+            </button>
+        </div>
+
+        <!-- PRO PLAN -->
+        <div class="pricing-card popular">
+            <span class="popular-label">MOST POPULAR</span>
+
+            <h2>Pro</h2>
+
+            <p class="plan-description">
+                Best for regular users
+            </p>
+
+            <div class="plan-price">
+                ₹199 <span>/ month</span>
+            </div>
+
+            <ul>
+                <li>✓ More AI Messages</li>
+                <li>✓ Faster AI Responses</li>
+                <li>✓ Unlimited Chat History</li>
+                <li>✓ Priority Support</li>
+                <li>✓ Advanced Features</li>
+            </ul>
+
+            <button class="plan-btn" type="button">
+                Choose Pro
+            </button>
+        </div>
+
+        <!-- PREMIUM PLAN -->
+        <div class="pricing-card">
+            <h2>Premium</h2>
+
+            <p class="plan-description">
+                For power users
+            </p>
+
+            <div class="plan-price">
+                ₹499 <span>/ month</span>
+            </div>
+
+            <ul>
+                <li>✓ Higher AI Usage Limits</li>
+                <li>✓ Priority AI Access</li>
+                <li>✓ All Pro Features</li>
+                <li>✓ Premium Support</li>
+                <li>✓ Future Premium Features</li>
+            </ul>
+
+            <button class="plan-btn" type="button">
+                Choose Premium
+            </button>
+        </div>
+
+    </div>
+
+    <!-- FOOTER NOTE -->
+    <p class="subscription-note">
+        Subscription plans are currently for display purposes.
+        Online payments are not enabled.
+    </p>
+
+</section>
+
+{% endblock %}

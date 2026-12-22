@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="auth-page">
+
+    <a href="/" class="brand auth-brand">
+        Mini<span>AI</span>
+    </a>
+
+    <div class="auth-card">
+
+        <a href="/" class="back-link">← Back to Home</a>
+
+        {% block auth_content %}{% endblock %}
+
+    </div>
+
+    <p class="auth-footer">
+        © 2026 MiniAI
+    </p>
+
+</div>
+
+{% endblock %}

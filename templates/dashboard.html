@@ -1,0 +1,234 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard - MiniAI{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="dashboard">
+
+    <!-- ANIMATED BACKGROUND -->
+    <div class="ambient-bg">
+        <div class="ambient-orb"></div>
+        <div class="ambient-orb"></div>
+        <div class="ambient-orb"></div>
+        <div class="ambient-orb"></div>
+        <div class="ambient-orb"></div>
+    </div>
+
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="/" class="brand">Mini<span>AI</span></a>
+
+        <!-- NEW CHAT -->
+        <button class="new-chat-btn" id="newChatBtn">
+            <i class="fa-solid fa-plus"></i> New Chat
+        </button>
+
+        <!-- SUBSCRIPTION -->
+<a href="{{ url_for('subscription') }}" class="new-chat-btn">
+    <i class="fa-solid fa-crown"></i>
+    Subscription Plans
+</a>
+
+        <!-- SEARCH CHATS -->
+        <div class="chat-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="chatSearchInput"
+                placeholder="Search your chats..."
+                autocomplete="off"
+            >
+        </div>
+
+        <!-- CHAT LIST -->
+        <div class="sidebar-heading">YOUR CHATS</div>
+
+        <div id="chatList" class="chat-list"></div>
+
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <div class="user-info">
+
+                <div class="avatar">
+                    {{ session.get('user_name', 'U')[0]|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ session.get('user_name', 'User') }}</strong>
+                    <small>MiniAI Account</small>
+                </div>
+
+            </div>
+
+            {% if session.get('user_name') == 'Guest' %}
+
+                <div class="guest-auth-links">
+                    <a href="{{ url_for('login') }}" class="logout-link">
+                        Login ↗
+                    </a>
+
+                    <a href="{{ url_for('register') }}" class="logout-link">
+                        Register ↗
+                    </a>
+                </div>
+
+            {% else %}
+
+                <a href="{{ url_for('logout') }}" class="logout-link">
+                    Logout ↗
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CHAT AREA -->
+    <main class="chat-area">
+
+
+        <!-- HEADER -->
+        <header class="chat-header">
+
+            <div>
+                <strong>MiniAI Assistant</strong>
+
+                <small>
+                    <span class="online-dot"></span>
+                    AI Assistant
+                </small>
+            </div>
+
+
+            <div class="header-right">
+
+                <span class="powered-text">Powered by AI</span>
+
+                <div class="profile-menu">
+
+                    <div class="profile-avatar">
+                        {{ session.get('user_name', 'U')[0]|upper }}
+                    </div>
+
+                    <div class="profile-details">
+
+                        <strong>
+                            {{ session.get('user_name', 'User') }}
+                        </strong>
+
+                        <small>My Account</small>
+
+                    </div>
+
+                    {% if session.get('user_name') == 'Guest' %}
+
+                        <a href="{{ url_for('login') }}" class="header-logout">
+                            Login
+                        </a>
+
+                    {% else %}
+
+                        <a href="{{ url_for('logout') }}" class="header-logout">
+                            Logout
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- MESSAGES AREA -->
+        <section class="messages-area" id="messagesArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <div class="welcome-icon">✦</div>
+
+                <h1>What can I help you with?</h1>
+
+                <p>Ask anything. Learn something. Create something.</p>
+
+
+                <div class="suggestion-grid">
+
+                    <button class="suggestion">
+                        Explain Python in simple words
+                    </button>
+
+                    <button class="suggestion">
+                        Give me a project idea
+                    </button>
+
+                    <button class="suggestion">
+                        Help me prepare for interview
+                    </button>
+
+                    <button class="suggestion">
+                        Write a professional email
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAT INPUT -->
+        <div class="chat-input-area">
+<form id="chatForm" class="chat-form">
+
+    <textarea
+        id="messageInput"
+        placeholder="Message MiniAI..."
+        rows="1"
+    ></textarea>
+
+    <!-- VOICE INPUT BUTTON -->
+
+
+    <!-- SEND BUTTON -->
+    <button type="submit" id="sendBtn">
+        ↑
+    </button>
+
+</form>
+
+            <p class="input-note">
+                MiniAI can make mistakes. Verify important information.
+            </p>
+
+        </div>
+
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+{% endblock %}
